@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+
+    /* 1930s Totalitarian/Historical Palette */
+    --background: 30 15% 12%; /* Very dark warm brown/grey */
+    --foreground: 40 20% 90%; /* Aged off-white */
+    
+    --card: 35 30% 85%; /* Old paper */
+    --card-foreground: 25 20% 15%; /* Dark ink */
+    
+    --popover: 30 15% 12%;
+    --popover-foreground: 40 20% 90%;
+    
+    --primary: 0 50% 40%; /* Muted historical red */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 30 15% 25%; /* Darker brown/grey panel */
+    --secondary-foreground: 40 20% 90%;
+    
+    --muted: 30 10% 20%;
+    --muted-foreground: 30 15% 65%;
+    
+    --accent: 35 40% 35%; /* Bronze/Brass accent */
+    --accent-foreground: 40 20% 95%;
+    
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 30 20% 25%;
+    --input: 30 20% 25%;
+    --ring: 0 50% 40%;
+    
+    --radius: 0.3rem; /* Slightly sharp corners for historical feel */
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-wide;
+  }
+}
+
+@layer utilities {
+  .vintage-shadow {
+    box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(100, 70, 50, 0.1);
+  }
+  
+  .vintage-border {
+    border: 2px solid #5a4634;
+    outline: 1px solid #2a2015;
+    outline-offset: -3px;
+  }
+  
+  .text-shadow-sm {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  }
+  
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+  }
+  
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+  }
+
+  /* SVG Noise filter overlay to give film/paper grain */
+  .texture-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    z-index: 9999;
+    mix-blend-mode: overlay;
+  }
+  
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' result='noise' /%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.1 0' in='noise' result='coloredNoise' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23paper)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+}
